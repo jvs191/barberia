@@ -1,0 +1,8 @@
+# IDE/Agent folders
+.agents/
+.claude/
+skills-lock.json
+
+# OS files
+.DS_Store
+Thumbs.db

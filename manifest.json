@@ -1,0 +1,21 @@
+{
+  "name": "Barbería Flow Premium",
+  "short_name": "BarberiaFlow",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#c5a880",
+  "description": "Tu estilo comienza aquí. Cortes premium, barba perfecta y experiencia profesional en Barbería Flow.",
+  "icons": [
+    {
+      "src": "assets/images/service_classic.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/service_classic.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

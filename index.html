@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbería Flow | Tu estilo comienza aquí</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Cortes premium, barba perfecta y experiencia profesional en Barbería Flow. Agenda tu cita online 24/7 y vive la experiencia de la barbería de lujo número uno.">
+  <meta name="keywords" content="barberia, barberia premium, barberia flow, corte de pelo, barba, afeitado, fade premium, barberia moderna">
+  <meta name="author" content="Barbería Flow">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://barberiaflow.com/">
+  <meta property="og:title" content="Barbería Flow | Tu estilo comienza aquí">
+  <meta property="og:description" content="Cortes premium, barba perfecta y experiencia profesional en Barbería Flow. Agenda tu cita online.">
+  <meta property="og:image" content="assets/images/hero_barber.png">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <!-- PWA Support -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#c5a880">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              accent: '#c5a880',      /* Premium Bronze Gold */
+              accentHover: '#bda078',
+              bg: '#050505',          /* OLED Black */
+              card: '#0d0d0d',        /* Slate Vantablack */
+              border: 'rgba(255, 255, 255, 0.08)'
+            }
+          },
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Leaflet Map Styles (Premium interactive map) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-brand-bg text-gray-200 antialiased selection:bg-brand-accent selection:text-black">
+
+  <!-- Noise Texture Background -->
+  <div class="bg-noise"></div>
+
+  <!-- Ambient Glow Elements -->
+  <div class="bg-radial-glow top-10 -left-64"></div>
+  <div class="bg-radial-glow top-[120vh] -right-64"></div>
+  <div class="bg-radial-glow top-[320vh] -left-64"></div>
+
+  <!-- Elegant Preloader -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-logo">BARBERÍA FLOW</div>
+    <div class="preloader-bar-bg">
+      <div class="preloader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-5xl rounded-full border border-white/10 bg-black/40 backdrop-blur-xl px-6 py-3 transition-premium">
+    <nav class="flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="text-xl font-extrabold tracking-tight text-white font-display">
+        BARBERÍA<span class="text-brand-accent">FLOW</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <div class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-wide">
+        <a href="#servicios" data-i18n="nav.services" class="text-white/80 hover:text-brand-accent transition-colors duration-300">Servicios</a>
+        <a href="#antes-despues" data-i18n="nav.beforeAfter" class="text-white/80 hover:text-brand-accent transition-colors duration-300">Antes & Después</a>
+        <a href="#equipo" data-i18n="nav.team" class="text-white/80 hover:text-brand-accent transition-colors duration-300">Equipo</a>
+        <a href="#galeria" data-i18n="nav.gallery" class="text-white/80 hover:text-brand-accent transition-colors duration-300">Galería</a>
+        <a href="#reservas" data-i18n="nav.reserve" class="text-white/80 hover:text-brand-accent transition-colors duration-300">Reservar</a>
+        <a href="#contacto" data-i18n="nav.contact" class="text-white/80 hover:text-brand-accent transition-colors duration-300">Contacto</a>
+      </div>
+
+      <!-- Book Online CTA & Language Selector -->
+      <div class="hidden md:flex items-center gap-4">
+        <!-- Desktop Language Selector -->
+        <div class="relative inline-block text-left" id="lang-picker-container">
+          <button id="lang-picker-btn" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-zinc-900/60 hover:bg-zinc-900 text-white text-xs font-semibold hover:border-brand-accent/40 active:scale-[0.98] transition-all duration-300">
+            <span id="lang-picker-active-flag">🇪🇸</span>
+            <span id="lang-picker-active-name">ES</span>
+            <i class="ph-light ph-caret-down text-[10px]"></i>
+          </button>
+          <div id="lang-picker-dropdown" class="absolute right-0 mt-2 w-32 rounded-2xl border border-white/10 bg-brand-card shadow-2xl p-1.5 opacity-0 pointer-events-none transition-all duration-300 scale-95 origin-top-right z-50">
+            <button class="lang-option w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-medium text-white/80 hover:bg-white/5 hover:text-white transition-colors duration-200" data-lang="es">
+              <span>🇪🇸</span> Español
+            </button>
+            <button class="lang-option w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-medium text-white/80 hover:bg-white/5 hover:text-white transition-colors duration-200" data-lang="en">
+              <span>🇺🇸</span> English
+            </button>
+            <button class="lang-option w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-medium text-white/80 hover:bg-white/5 hover:text-white transition-colors duration-200" data-lang="pt">
+              <span>🇧🇷</span> Português
+            </button>
+          </div>
+        </div>
+
+        <a href="#reservas" class="group relative inline-flex items-center justify-center gap-2 rounded-full bg-brand-accent hover:bg-brand-accentHover text-black text-xs font-semibold uppercase tracking-wider px-5 py-2.5 transition-premium active:scale-[0.98]">
+          <span data-i18n="nav.cta_btn">Reservar Cita</span>
+          <div class="w-5 h-5 rounded-full bg-black/10 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300">
+            <i class="ph-light ph-arrow-up-right text-[10px] font-bold"></i>
+          </div>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5 focus:outline-none z-50">
+        <span id="menu-line-1" class="w-6 h-0.5 bg-white transition-all duration-300"></span>
+        <span id="menu-line-2" class="w-6 h-0.5 bg-white transition-all duration-300"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu Expanded Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 bg-black/95 backdrop-blur-3xl flex flex-col justify-center px-10 transition-premium opacity-0 pointer-events-none">
+    <!-- Mobile Lang Selector -->
+    <div class="flex gap-3 mb-10 mobile-menu-link opacity-0 translate-y-5">
+      <button class="lang-option-mobile flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-brand-accent bg-zinc-900 text-white text-xs font-semibold transition-all duration-300" data-lang="es">
+        <span>🇪🇸</span> ES
+      </button>
+      <button class="lang-option-mobile flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/5 bg-zinc-900/60 text-white/70 text-xs font-medium transition-all duration-300" data-lang="en">
+        <span>🇺🇸</span> EN
+      </button>
+      <button class="lang-option-mobile flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/5 bg-zinc-900/60 text-white/70 text-xs font-medium transition-all duration-300" data-lang="pt">
+        <span>🇧🇷</span> PT
+      </button>
+    </div>
+
+    <div class="flex flex-col gap-6 text-2xl font-bold tracking-tight text-white font-display">
+      <a href="#servicios" data-i18n="nav.services" class="mobile-menu-link opacity-0 translate-y-5">Servicios</a>
+      <a href="#antes-despues" data-i18n="nav.beforeAfter" class="mobile-menu-link opacity-0 translate-y-5">Antes & Después</a>
+      <a href="#equipo" data-i18n="nav.team" class="mobile-menu-link opacity-0 translate-y-5">Equipo</a>
+      <a href="#galeria" data-i18n="nav.gallery" class="mobile-menu-link opacity-0 translate-y-5">Galería</a>
+      <a href="#reservas" data-i18n="nav.reserve" class="mobile-menu-link opacity-0 translate-y-5">Reservar</a>
+      <a href="#contacto" data-i18n="nav.contact" class="mobile-menu-link opacity-0 translate-y-5">Contacto</a>
+    </div>
+    <div class="mt-10 mobile-menu-link opacity-0 translate-y-5">
+      <a href="#reservas" class="group w-full max-w-xs inline-flex items-center justify-between rounded-full bg-brand-accent hover:bg-brand-accentHover text-black text-sm font-semibold uppercase tracking-wider px-6 py-4 transition-premium active:scale-[0.98]">
+        <span data-i18n="nav.cta_btn">Reservar Cita</span>
+        <div class="w-8 h-8 rounded-full bg-black/10 flex items-center justify-center">
+          <i class="ph-light ph-arrow-up-right text-sm font-bold"></i>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-[100dvh] flex items-center pt-24 pb-12 px-4 md:px-8 overflow-hidden">
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Content (Copy & CTA) -->
+      <div class="lg:col-span-6 flex flex-col items-start text-left z-10 reveal-fade-up">
+        <div class="inline-flex items-center gap-2 rounded-full border border-brand-accent/20 bg-brand-accent/5 px-3 py-1 mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse"></span>
+          <span data-i18n="hero.eyebrow" class="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-accent font-display">Experiencia Urbana Exclusiva</span>
+        </div>
+        <h1 data-i18n="hero.title" class="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05] text-white font-display mb-6">
+          Tu estilo<br>comienza aquí
+        </h1>
+        <p data-i18n="hero.subtitle" class="text-base md:text-lg text-gray-400 leading-relaxed max-w-[45ch] mb-8 font-light">
+          Cortes premium, barba perfecta y experiencia profesional en Barbería Flow.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+          <a href="#reservas" class="group inline-flex items-center justify-between gap-4 rounded-full bg-brand-accent hover:bg-brand-accentHover text-black text-sm font-bold uppercase tracking-wider px-6 py-3.5 transition-premium active:scale-[0.98] w-full sm:w-auto">
+            <span data-i18n="hero.cta_reserve">Reservar Cita</span>
+            <div class="w-8 h-8 rounded-full bg-black/15 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300">
+              <i class="ph-light ph-arrow-up-right text-xs font-bold"></i>
+            </div>
+          </a>
+          <a href="#servicios" data-i18n="hero.cta_services" class="inline-flex items-center justify-center rounded-full border border-white/10 hover:border-brand-accent/40 bg-white/5 hover:bg-white/10 text-white text-sm font-semibold tracking-wider px-7 py-4 transition-premium active:scale-[0.98] w-full sm:w-auto">
+            Ver Servicios
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Content (Hero Double-Bezel Image Layout) -->
+      <div class="lg:col-span-6 z-10 reveal-fade-up">
+        <!-- Double Bezel Hardware Architecture -->
+        <div class="bg-white/5 border border-white/10 p-2 rounded-[2.5rem]">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2.5rem-0.5rem)] overflow-hidden aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3]">
+            <img src="assets/images/hero_barber.png" alt="Barbero profesional en acción" class="w-full h-full object-cover select-none">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before / After Section -->
+  <section id="antes-despues" class="py-24 px-4 md:px-8 border-t border-white/5 relative bg-zinc-950/20">
+    <div class="max-w-5xl mx-auto text-center mb-16 reveal-fade-up">
+      <h2 data-i18n="beforeAfter.title" class="text-3xl md:text-4xl font-extrabold tracking-tight text-white font-display mb-4">El Poder del Cambio</h2>
+      <p data-i18n="beforeAfter.subtitle" class="text-gray-400 max-w-[60ch] mx-auto text-sm md:text-base leading-relaxed">
+        Visualiza el impacto de un diseño preciso. Desliza para comparar el antes y el después de nuestros servicios de corte y perfilado.
+      </p>
+    </div>
+
+    <!-- Double Bezel Slider Box -->
+    <div class="max-w-3xl mx-auto reveal-fade-up">
+      <div class="bg-white/5 border border-white/10 p-2.5 rounded-[2.5rem]">
+        <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2.5rem-0.625rem)] overflow-hidden">
+          
+          <!-- Slider Component -->
+          <div class="comparison-slider select-none">
+            <!-- After Image -->
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=800&auto=format&fit=crop" alt="Después" class="image-after">
+            <span data-i18n="beforeAfter.label_after" class="slider-label label-after">Después</span>
+            
+            <!-- Before Image Container (Resized) -->
+            <div class="slider-resize" style="width: 50%;">
+              <img src="https://images.unsplash.com/photo-1593702275687-f8b40e12fc77?q=80&w=800&auto=format&fit=crop" alt="Antes" class="image-before">
+              <span data-i18n="beforeAfter.label_before" class="slider-label label-before">Antes</span>
+            </div>
+            
+            <!-- Handle -->
+            <div class="slider-handle" style="left: 50%;">
+              <div class="slider-handle-button">
+                <i class="ph-light ph-arrows-left-right text-lg"></i>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="servicios" class="py-32 px-4 md:px-8 border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20 reveal-fade-up">
+        <span data-i18n="services.eyebrow" class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-accent font-display">Experiencia Premium</span>
+        <h2 data-i18n="services.title" class="text-3xl md:text-4xl font-extrabold tracking-tight text-white font-display mt-2 mb-4">Nuestros Servicios</h2>
+        <p data-i18n="services.subtitle" class="text-gray-400 max-w-[60ch] mx-auto text-sm md:text-base leading-relaxed">
+          Diseños y tratamientos de primer nivel diseñados para potenciar tu estilo personal.
+        </p>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Service 1: Corte Clásico -->
+        <div class="bg-white/5 border border-white/10 p-2 rounded-[2rem] flex flex-col justify-between reveal-fade-up">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.5rem)] p-5 flex-grow">
+            <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-6">
+              <img src="assets/images/service_classic.png" alt="Corte Clásico" class="w-full h-full object-cover">
+            </div>
+            <h3 data-i18n="services.classic.title" class="text-xl font-bold tracking-tight text-white font-display mb-2">Corte Clásico</h3>
+            <p data-i18n="services.classic.desc" class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6 font-light">
+              Estilo tradicional con tijera y máquina para un acabado formal y distinguido.
+            </p>
+          </div>
+          <div class="px-5 pb-5 pt-3 flex items-center justify-between bg-zinc-950/30 rounded-b-[calc(2rem-0.5rem)]">
+            <span class="text-2xl font-black text-brand-accent font-display">$350</span>
+            <a href="#reservas" class="text-xs font-semibold uppercase tracking-wider text-white hover:text-brand-accent transition-colors duration-300 flex items-center gap-1.5">
+              <span data-i18n="services.btn_reserve">Reservar</span>
+              <i class="ph-light ph-caret-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 2: Fade Premium -->
+        <div class="bg-white/5 border border-white/10 p-2 rounded-[2rem] flex flex-col justify-between reveal-fade-up">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.5rem)] p-5 flex-grow">
+            <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-6">
+              <img src="assets/images/service_fade.png" alt="Fade Premium" class="w-full h-full object-cover">
+            </div>
+            <h3 data-i18n="services.fade.title" class="text-xl font-bold tracking-tight text-white font-display mb-2">Fade Premium</h3>
+            <p data-i18n="services.fade.desc" class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6 font-light">
+              Degradado milimétrico de alta precisión con perfilado detallado de contornos.
+            </p>
+          </div>
+          <div class="px-5 pb-5 pt-3 flex items-center justify-between bg-zinc-950/30 rounded-b-[calc(2rem-0.5rem)]">
+            <span class="text-2xl font-black text-brand-accent font-display">$450</span>
+            <a href="#reservas" class="text-xs font-semibold uppercase tracking-wider text-white hover:text-brand-accent transition-colors duration-300 flex items-center gap-1.5">
+              <span data-i18n="services.btn_reserve">Reservar</span>
+              <i class="ph-light ph-caret-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 3: Corte + Barba -->
+        <div class="bg-white/5 border border-white/10 p-2 rounded-[2rem] flex flex-col justify-between reveal-fade-up">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.5rem)] p-5 flex-grow">
+            <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-6">
+              <img src="assets/images/service_beard_cut.png" alt="Corte y Barba" class="w-full h-full object-cover">
+            </div>
+            <h3 data-i18n="services.beard_cut.title" class="text-xl font-bold tracking-tight text-white font-display mb-2">Corte + Barba</h3>
+            <p data-i18n="services.beard_cut.desc" class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6 font-light">
+              El combo definitivo. Asesoramiento completo de cabello y barba de alta gama.
+            </p>
+          </div>
+          <div class="px-5 pb-5 pt-3 flex items-center justify-between bg-zinc-950/30 rounded-b-[calc(2rem-0.5rem)]">
+            <span class="text-2xl font-black text-brand-accent font-display">$650</span>
+            <a href="#reservas" class="text-xs font-semibold uppercase tracking-wider text-white hover:text-brand-accent transition-colors duration-300 flex items-center gap-1.5">
+              <span data-i18n="services.btn_reserve">Reservar</span>
+              <i class="ph-light ph-caret-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 4: Perfilado de Barba -->
+        <div class="bg-white/5 border border-white/10 p-2 rounded-[2rem] flex flex-col justify-between reveal-fade-up">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.5rem)] p-5 flex-grow">
+            <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-6">
+              <img src="assets/images/service_beard_trim.png" alt="Perfilado de Barba" class="w-full h-full object-cover">
+            </div>
+            <h3 data-i18n="services.beard_trim.title" class="text-xl font-bold tracking-tight text-white font-display mb-2">Perfilado de Barba</h3>
+            <p data-i18n="services.beard_trim.desc" class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6 font-light">
+              Esculpido preciso de la barba utilizando navaja clásica y toallas calientes.
+            </p>
+          </div>
+          <div class="px-5 pb-5 pt-3 flex items-center justify-between bg-zinc-950/30 rounded-b-[calc(2rem-0.5rem)]">
+            <span class="text-2xl font-black text-brand-accent font-display">$250</span>
+            <a href="#reservas" class="text-xs font-semibold uppercase tracking-wider text-white hover:text-brand-accent transition-colors duration-300 flex items-center gap-1.5">
+              <span data-i18n="services.btn_reserve">Reservar</span>
+              <i class="ph-light ph-caret-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 5: Afeitado Tradicional -->
+        <div class="bg-white/5 border border-white/10 p-2 rounded-[2rem] flex flex-col justify-between reveal-fade-up">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.5rem)] p-5 flex-grow">
+            <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-6">
+              <img src="assets/images/service_shave.png" alt="Afeitado Tradicional" class="w-full h-full object-cover">
+            </div>
+            <h3 data-i18n="services.shave.title" class="text-xl font-bold tracking-tight text-white font-display mb-2">Afeitado Tradicional</h3>
+            <p data-i18n="services.shave.desc" class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6 font-light">
+              Tratamiento de afeitado con toalla caliente, espuma artesanal y bálsamo hidratante.
+            </p>
+          </div>
+          <div class="px-5 pb-5 pt-3 flex items-center justify-between bg-zinc-950/30 rounded-b-[calc(2rem-0.5rem)]">
+            <span class="text-2xl font-black text-brand-accent font-display">$300</span>
+            <a href="#reservas" class="text-xs font-semibold uppercase tracking-wider text-white hover:text-brand-accent transition-colors duration-300 flex items-center gap-1.5">
+              <span data-i18n="services.btn_reserve">Reservar</span>
+              <i class="ph-light ph-caret-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 6: Tratamiento Capilar -->
+        <div class="bg-white/5 border border-white/10 p-2 rounded-[2rem] flex flex-col justify-between reveal-fade-up">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.5rem)] p-5 flex-grow">
+            <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-6">
+              <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=600&auto=format&fit=crop" alt="Tratamiento Capilar" class="w-full h-full object-cover">
+            </div>
+            <h3 data-i18n="services.treatment.title" class="text-xl font-bold tracking-tight text-white font-display mb-2">Tratamiento Capilar</h3>
+            <p data-i18n="services.treatment.desc" class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6 font-light">
+              Lavado purificante, hidratación profunda y masaje relajante del cuero cabelludo.
+            </p>
+          </div>
+          <div class="px-5 pb-5 pt-3 flex items-center justify-between bg-zinc-950/30 rounded-b-[calc(2rem-0.5rem)]">
+            <span class="text-2xl font-black text-brand-accent font-display">$500</span>
+            <a href="#reservas" class="text-xs font-semibold uppercase tracking-wider text-white hover:text-brand-accent transition-colors duration-300 flex items-center gap-1.5">
+              <span data-i18n="services.btn_reserve">Reservar</span>
+              <i class="ph-light ph-caret-right"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Counters (Extra Premium Element) -->
+  <section id="stats-section" class="py-20 border-y border-white/5 bg-zinc-950/40 relative">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div>
+        <h4 class="text-4xl md:text-5xl font-black text-brand-accent font-display mb-1 stat-counter" data-target="15000" data-suffix="+">0</h4>
+        <p data-i18n="stats.clients" class="text-xs md:text-sm uppercase tracking-wider text-gray-400">Clientes Atendidos</p>
+      </div>
+      <div>
+        <h4 class="text-4xl md:text-5xl font-black text-brand-accent font-display mb-1 stat-counter" data-target="98" data-suffix="%">0</h4>
+        <p data-i18n="stats.satisfaction" class="text-xs md:text-sm uppercase tracking-wider text-gray-400">Satisfacción</p>
+      </div>
+      <div>
+        <h4 class="text-4xl md:text-5xl font-black text-brand-accent font-display mb-1 stat-counter" data-target="10" data-suffix="">0</h4>
+        <p data-i18n="stats.barbers" class="text-xs md:text-sm uppercase tracking-wider text-gray-400">Barberos Expertos</p>
+      </div>
+      <div>
+        <h4 class="text-4xl md:text-5xl font-black text-brand-accent font-display mb-1 stat-counter" data-target="8" data-suffix=" años">0</h4>
+        <p data-i18n="stats.experience" class="text-xs md:text-sm uppercase tracking-wider text-gray-400">Trayectoria</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="py-32 px-4 md:px-8 relative bg-zinc-950/20">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        <!-- Copy -->
+        <div class="lg:col-span-5 reveal-fade-up">
+          <h2 data-i18n="benefits.title" class="text-3xl md:text-4xl font-extrabold tracking-tight text-white font-display mb-6">Por Qué Elegirnos</h2>
+          <p data-i18n="benefits.subtitle" class="text-gray-400 text-sm md:text-base leading-relaxed mb-8">
+            En Barbería Flow, combinamos técnicas tradicionales con tendencias de estilo urbano y tecnología avanzada para brindarte una experiencia premium sin precedentes.
+          </p>
+
+          <!-- Loyalty Card (Double-Bezel Design) -->
+          <div class="bg-white/5 border border-white/10 p-1.5 rounded-[2rem] w-full">
+            <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.375rem)] p-6">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-brand-accent/15 border border-brand-accent/20 flex items-center justify-center shrink-0">
+                  <i class="ph-light ph-star text-2xl text-brand-accent"></i>
+                </div>
+                <div>
+                  <h4 data-i18n="benefits.vip_title" class="text-md font-bold text-white font-display mb-2">Club VIP Flow</h4>
+                  <p data-i18n="benefits.vip_desc" class="text-gray-400 text-xs leading-relaxed">
+                    Únete a nuestro programa de fidelización. Acumula puntos en cada visita y canjéalos por cortes gratis y productos premium exclusivos.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefits Grid -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 reveal-fade-up">
+          
+          <!-- Benefit 1 -->
+          <div class="bg-brand-card/50 border border-white/5 p-6 rounded-2xl flex gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center">
+              <i class="ph-light ph-calendar-check text-xl text-brand-accent"></i>
+            </div>
+            <div>
+              <h3 data-i18n="benefits.item1_title" class="text-md font-bold text-white font-display mb-1">Reserva Online 24/7</h3>
+              <p data-i18n="benefits.item1_desc" class="text-xs text-gray-400 leading-relaxed">Reserva desde cualquier dispositivo a cualquier hora en pocos segundos.</p>
+            </div>
+          </div>
+
+          <!-- Benefit 2 -->
+          <div class="bg-brand-card/50 border border-white/5 p-6 rounded-2xl flex gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center">
+              <i class="ph-light ph-sparkles text-xl text-brand-accent"></i>
+            </div>
+            <div>
+              <h3 data-i18n="benefits.item2_title" class="text-md font-bold text-white font-display mb-1">Atención Personalizada</h3>
+              <p data-i18n="benefits.item2_desc" class="text-xs text-gray-400 leading-relaxed">Analizamos tu morfología y estilo para el corte perfecto.</p>
+            </div>
+          </div>
+
+          <!-- Benefit 3 -->
+          <div class="bg-brand-card/50 border border-white/5 p-6 rounded-2xl flex gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center">
+              <i class="ph-light ph-package text-xl text-brand-accent"></i>
+            </div>
+            <div>
+              <h3 data-i18n="benefits.item3_title" class="text-md font-bold text-white font-display mb-1">Productos Premium</h3>
+              <p data-i18n="benefits.item3_desc" class="text-xs text-gray-400 leading-relaxed">Trabajamos exclusivamente con ceras, aceites y pomadas de alta gama.</p>
+            </div>
+          </div>
+
+          <!-- Benefit 4 -->
+          <div class="bg-brand-card/50 border border-white/5 p-6 rounded-2xl flex gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center">
+              <i class="ph-light ph-thermometer-cold text-xl text-brand-accent"></i>
+            </div>
+            <div>
+              <h3 data-i18n="benefits.item4_title" class="text-md font-bold text-white font-display mb-1">Ambiente Climatizado</h3>
+              <p data-i18n="benefits.item4_desc" class="text-xs text-gray-400 leading-relaxed">Música de fondo, aire acondicionado y bebidas premium de cortesía.</p>
+            </div>
+          </div>
+
+          <!-- Benefit 5 -->
+          <div class="bg-brand-card/50 border border-white/5 p-6 rounded-2xl flex gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center">
+              <i class="ph-light ph-certificate text-xl text-brand-accent"></i>
+            </div>
+            <div>
+              <h3 data-i18n="benefits.item5_title" class="text-md font-bold text-white font-display mb-1">Barberos Certificados</h3>
+              <p data-i18n="benefits.item5_desc" class="text-xs text-gray-400 leading-relaxed">Equipo altamente calificado con constante formación internacional.</p>
+            </div>
+          </div>
+
+          <!-- Benefit 6 -->
+          <div class="bg-brand-card/50 border border-white/5 p-6 rounded-2xl flex gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center">
+              <i class="ph-light ph-credit-card text-xl text-brand-accent"></i>
+            </div>
+            <div>
+              <h3 data-i18n="benefits.item6_title" class="text-md font-bold text-white font-display mb-1">Pagos Digitales</h3>
+              <p data-i18n="benefits.item6_desc" class="text-xs text-gray-400 leading-relaxed">Aceptamos todas las tarjetas de crédito, débito y transferencias.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="equipo" class="py-32 px-4 md:px-8 border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20 reveal-fade-up">
+        <h2 data-i18n="team.title" class="text-3xl md:text-4xl font-extrabold tracking-tight text-white font-display mb-4">Especialistas del Estilo</h2>
+        <p data-i18n="team.subtitle" class="text-gray-400 max-w-[60ch] mx-auto text-sm md:text-base leading-relaxed">
+          Nuestros talentosos barberos profesionales listos para transformar tu look.
+        </p>
+      </div>
+
+      <!-- Team Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Barber 1 -->
+        <div class="bg-white/5 border border-white/10 p-2 rounded-[2rem] reveal-fade-up">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.5rem)] p-5">
+            <div class="rounded-2xl overflow-hidden aspect-[3/4] mb-6">
+              <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=500&auto=format&fit=crop" alt="Marco Flow" class="w-full h-full object-cover">
+            </div>
+            <span data-i18n="team.barber1_role" class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-accent font-display">FUNDADOR / MASTER BARBER</span>
+            <h3 class="text-xl font-bold tracking-tight text-white font-display mt-1 mb-2">Marco "Flow"</h3>
+            <div class="flex items-center gap-4 text-xs text-gray-400">
+              <span class="flex items-center gap-1"><i class="ph-light ph-scissors text-brand-accent"></i> <span data-i18n="team.barber1_specialty">Estilo & Cortes Clásicos</span></span>
+              <span class="flex items-center gap-1"><i class="ph-light ph-clock text-brand-accent"></i> <span data-i18n="team.barber1_exp">8 años exp.</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barber 2 -->
+        <div class="bg-white/5 border border-white/10 p-2 rounded-[2rem] reveal-fade-up">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.5rem)] p-5">
+            <div class="rounded-2xl overflow-hidden aspect-[3/4] mb-6">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=500&auto=format&fit=crop" alt="Carlos Sharp" class="w-full h-full object-cover">
+            </div>
+            <span data-i18n="team.barber2_role" class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-accent font-display">ESPECIALISTA EN AFEITADOS</span>
+            <h3 class="text-xl font-bold tracking-tight text-white font-display mt-1 mb-2">Carlos "Sharp"</h3>
+            <div class="flex items-center gap-4 text-xs text-gray-400">
+              <span class="flex items-center gap-1"><i class="ph-light ph-drop text-brand-accent"></i> <span data-i18n="team.barber2_specialty">Barbas & Afeitado</span></span>
+              <span class="flex items-center gap-1"><i class="ph-light ph-clock text-brand-accent"></i> <span data-i18n="team.barber2_exp">6 años exp.</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barber 3 -->
+        <div class="bg-white/5 border border-white/10 p-2 rounded-[2rem] reveal-fade-up">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.5rem)] p-5">
+            <div class="rounded-2xl overflow-hidden aspect-[3/4] mb-6">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=500&auto=format&fit=crop" alt="Alex Blade" class="w-full h-full object-cover">
+            </div>
+            <span data-i18n="team.barber3_role" class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-accent font-display">ESPECIALISTA EN FADE</span>
+            <h3 class="text-xl font-bold tracking-tight text-white font-display mt-1 mb-2">Alex "Blade"</h3>
+            <div class="flex items-center gap-4 text-xs text-gray-400">
+              <span class="flex items-center gap-1"><i class="ph-light ph-lightning text-brand-accent"></i> <span data-i18n="team.barber3_specialty">Fades & Urbano</span></span>
+              <span class="flex items-center gap-1"><i class="ph-light ph-clock text-brand-accent"></i> <span data-i18n="team.barber3_exp">5 años exp.</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="galeria" class="py-32 px-4 md:px-8 border-t border-white/5 relative bg-zinc-950/20">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6 reveal-fade-up">
+        <div>
+          <span data-i18n="gallery.eyebrow" class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-accent font-display font-semibold">Nuestro Trabajo</span>
+          <h2 data-i18n="gallery.title" class="text-3xl md:text-4xl font-extrabold tracking-tight text-white font-display mt-2">Galería de Estilos</h2>
+        </div>
+        
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-wider">
+          <button data-i18n="gallery.btn_all" class="gallery-filter-btn px-5 py-2.5 rounded-full bg-brand-accent text-black transition-premium-fast" data-filter="all">Todos</button>
+          <button data-i18n="gallery.btn_cuts" class="gallery-filter-btn px-5 py-2.5 rounded-full bg-zinc-900 text-white/70 hover:text-white transition-premium-fast" data-filter="cuts">Cortes</button>
+          <button data-i18n="gallery.btn_beard" class="gallery-filter-btn px-5 py-2.5 rounded-full bg-zinc-900 text-white/70 hover:text-white transition-premium-fast" data-filter="beard">Barbas</button>
+          <button data-i18n="gallery.btn_interior" class="gallery-filter-btn px-5 py-2.5 rounded-full bg-zinc-900 text-white/70 hover:text-white transition-premium-fast" data-filter="interior">Local</button>
+        </div>
+      </div>
+
+      <!-- Asymmetric Bento Grid (5 cells as per Bento cell count rule) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        
+        <!-- Bento item 1: Large Left Panel -->
+        <div class="gallery-item md:col-span-8 md:row-span-2 bg-white/5 border border-white/10 p-2 rounded-[2rem] transition-premium" data-category="cuts">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.5rem)] overflow-hidden h-[400px] md:h-[524px]">
+            <img src="https://images.unsplash.com/photo-1532710093739-9470acff878f?q=80&w=800&auto=format&fit=crop" alt="Cortes Fade Premium" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+          </div>
+        </div>
+
+        <!-- Bento item 2: Top Right -->
+        <div class="gallery-item md:col-span-4 bg-white/5 border border-white/10 p-2 rounded-[2rem] transition-premium" data-category="beard">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.5rem)] overflow-hidden h-[250px]">
+            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=600&auto=format&fit=crop" alt="Perfilados de barba" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+          </div>
+        </div>
+
+        <!-- Bento item 3: Bottom Right -->
+        <div class="gallery-item md:col-span-4 bg-white/5 border border-white/10 p-2 rounded-[2rem] transition-premium" data-category="cuts">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.5rem)] overflow-hidden h-[250px]">
+            <img src="https://images.unsplash.com/photo-1605497746444-ac9dbd39f477?q=80&w=600&auto=format&fit=crop" alt="Cortes Modernos" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+          </div>
+        </div>
+
+        <!-- Bento item 4: Bottom Left Split -->
+        <div class="gallery-item md:col-span-6 bg-white/5 border border-white/10 p-2 rounded-[2rem] transition-premium" data-category="interior">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.5rem)] overflow-hidden h-[300px]">
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=600&auto=format&fit=crop" alt="Interior de la Barbería" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+          </div>
+        </div>
+
+        <!-- Bento item 5: Bottom Center Split -->
+        <div class="gallery-item md:col-span-6 bg-white/5 border border-white/10 p-2 rounded-[2rem] transition-premium" data-category="interior">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.5rem)] overflow-hidden h-[300px]">
+            <img src="https://images.unsplash.com/photo-1512864084360-7c0c4d0a0845?q=80&w=600&auto=format&fit=crop" alt="Clientes de Barbería Flow" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-32 px-4 md:px-8 border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20 reveal-fade-up">
+        <h2 data-i18n="testimonials.title" class="text-3xl md:text-4xl font-extrabold tracking-tight text-white font-display mb-4">Nuestros Clientes Opinan</h2>
+        <p data-i18n="testimonials.subtitle" class="text-gray-400 max-w-[60ch] mx-auto text-sm md:text-base leading-relaxed">
+          Experiencias reales de clientes que confían su estilo en nosotros.
+        </p>
+      </div>
+
+      <!-- Testimonial Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Review 1 -->
+        <div class="bg-white/5 border border-white/10 p-1.5 rounded-[2rem] flex flex-col justify-between reveal-fade-up">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.375rem)] p-6">
+            <div class="flex items-center gap-1 text-brand-accent text-sm mb-4">
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+            </div>
+            <!-- Testimonial Quote Limit rule: Max 3 lines -->
+            <p data-i18n="testimonials.rev1_quote" class="text-gray-300 text-sm italic leading-relaxed mb-6">
+              "El ambiente es increíble y la precisión de Alex con el Fade es inigualable. Barbería Flow se ha convertido en mi lugar de confianza."
+            </p>
+            <div class="border-t border-white/5 pt-4">
+              <h4 class="text-sm font-bold text-white font-display">Lucas Méndez</h4>
+              <p data-i18n="testimonials.rev1_role" class="text-[10px] text-gray-500 uppercase tracking-wider">Cliente de cortes Fade</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-white/5 border border-white/10 p-1.5 rounded-[2rem] flex flex-col justify-between reveal-fade-up">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.375rem)] p-6">
+            <div class="flex items-center gap-1 text-brand-accent text-sm mb-4">
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+            </div>
+            <p data-i18n="testimonials.rev2_quote" class="text-gray-300 text-sm italic leading-relaxed mb-6">
+              "El afeitado tradicional con toalla caliente es una experiencia relajante única. Recomiendo a Carlos sin dudarlo."
+            </p>
+            <div class="border-t border-white/5 pt-4">
+              <h4 class="text-sm font-bold text-white font-display">Sebastián Ortiz</h4>
+              <p data-i18n="testimonials.rev2_role" class="text-[10px] text-gray-500 uppercase tracking-wider">Cliente de Afeitado tradicional</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-white/5 border border-white/10 p-1.5 rounded-[2rem] flex flex-col justify-between reveal-fade-up">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2rem-0.375rem)] p-6">
+            <div class="flex items-center gap-1 text-brand-accent text-sm mb-4">
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+            </div>
+            <p data-i18n="testimonials.rev3_quote" class="text-gray-300 text-sm italic leading-relaxed mb-6">
+              "Excelente atención y el sistema de reservas es muy práctico. Llego y me atienden al instante. Cero esperas."
+            </p>
+            <div class="border-t border-white/5 pt-4">
+              <h4 class="text-sm font-bold text-white font-display">Javier Gomez</h4>
+              <p data-i18n="testimonials.rev3_role" class="text-[10px] text-gray-500 uppercase tracking-wider">Cliente VIP Club</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation System Section -->
+  <section id="reservas" class="py-32 px-4 md:px-8 border-t border-white/5 relative bg-zinc-950/20">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      
+      <!-- Side Info (Copy + Call details) -->
+      <div class="lg:col-span-5 flex flex-col items-start reveal-fade-up">
+        <h2 data-i18n="booking.title" class="text-3xl md:text-4xl font-extrabold tracking-tight text-white font-display mb-6">Agenda tu Experiencia</h2>
+        <p data-i18n="booking.subtitle" class="text-gray-400 text-sm md:text-base leading-relaxed mb-8">
+          Selecciona tu servicio, tu fecha preferida y el horario que mejor se adapte a ti. Confirmación automática al instante.
+        </p>
+
+        <!-- Dynamic Micro-Interaction Card (Status) -->
+        <div class="flex items-center gap-4 bg-zinc-900/40 border border-white/5 px-5 py-4 rounded-2xl w-full">
+          <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></div>
+          <div>
+            <span data-i18n="booking.status_live" class="text-xs text-white/60 font-mono">Disponibilidad en Tiempo Real</span>
+            <p data-i18n="booking.status_desc" class="text-xs text-emerald-400 font-semibold font-display">Barberos disponibles hoy en Barbería Flow</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Booking Application Form (Double-Bezel Box) -->
+      <div class="lg:col-span-7 reveal-fade-up">
+        <div class="bg-white/5 border border-white/10 p-2 rounded-[2.5rem]">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2.5rem-0.5rem)] p-8">
+            <h3 class="text-xl font-bold tracking-tight text-white font-display mb-6 flex items-center gap-2">
+              <i class="ph-light ph-calendar text-brand-accent"></i> <span data-i18n="booking.form_title">Reserva Online</span>
+            </h3>
+            
+            <form id="booking-form" class="space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Name Field -->
+                <div class="flex flex-col gap-2">
+                  <label for="name" data-i18n="booking.label_name" class="text-xs font-bold uppercase tracking-wider text-gray-400">Nombre Completo</label>
+                  <div class="bg-white/5 border border-white/10 p-1 rounded-xl">
+                    <input type="text" id="name" required data-i18n="booking.placeholder_name" placeholder="Tu nombre" class="w-full bg-transparent border-0 text-sm text-white px-3 py-2 focus:ring-0 focus:outline-none placeholder-gray-600">
+                  </div>
+                </div>
+
+                <!-- Phone Field -->
+                <div class="flex flex-col gap-2">
+                  <label for="phone" data-i18n="booking.label_phone" class="text-xs font-bold uppercase tracking-wider text-gray-400">Teléfono</label>
+                  <div class="bg-white/5 border border-white/10 p-1 rounded-xl">
+                    <input type="tel" id="phone" required data-i18n="booking.placeholder_phone" placeholder="Tu número de teléfono" class="w-full bg-transparent border-0 text-sm text-white px-3 py-2 focus:ring-0 focus:outline-none placeholder-gray-600">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Service Field -->
+              <div class="flex flex-col gap-2">
+                <label for="service" data-i18n="booking.label_service" class="text-xs font-bold uppercase tracking-wider text-gray-400">Servicio</label>
+                <div class="bg-white/5 border border-white/10 p-1 rounded-xl">
+                  <select id="service" required class="w-full bg-transparent border-0 text-sm text-white px-3 py-2 focus:ring-0 focus:outline-none cursor-pointer">
+                    <option class="bg-zinc-950 text-white" value="" data-i18n="booking.option_default">Seleccione un servicio</option>
+                    <option class="bg-zinc-950 text-white" value="Corte Clásico — $350" data-i18n="booking.opt_classic">Corte Clásico — $350</option>
+                    <option class="bg-zinc-950 text-white" value="Fade Premium — $450" data-i18n="booking.opt_fade">Fade Premium — $450</option>
+                    <option class="bg-zinc-950 text-white" value="Corte + Barba — $650" data-i18n="booking.opt_beard_cut">Corte + Barba — $650</option>
+                    <option class="bg-zinc-950 text-white" value="Perfilado de Barba — $250" data-i18n="booking.opt_beard_trim">Perfilado de Barba — $250</option>
+                    <option class="bg-zinc-950 text-white" value="Afeitado Tradicional — $300" data-i18n="booking.opt_shave">Afeitado Tradicional — $300</option>
+                    <option class="bg-zinc-950 text-white" value="Tratamiento Capilar — $500" data-i18n="booking.opt_treatment">Tratamiento Capilar — $500</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Date Field -->
+                <div class="flex flex-col gap-2">
+                  <label for="date" data-i18n="booking.label_date" class="text-xs font-bold uppercase tracking-wider text-gray-400">Fecha</label>
+                  <div class="bg-white/5 border border-white/10 p-1 rounded-xl">
+                    <input type="date" id="date" required class="w-full bg-transparent border-0 text-sm text-white px-3 py-2 focus:ring-0 focus:outline-none cursor-pointer">
+                  </div>
+                </div>
+
+                <!-- Time Field -->
+                <div class="flex flex-col gap-2">
+                  <label for="time" data-i18n="booking.label_time" class="text-xs font-bold uppercase tracking-wider text-gray-400">Hora</label>
+                  <div class="bg-white/5 border border-white/10 p-1 rounded-xl">
+                    <select id="time" required class="w-full bg-transparent border-0 text-sm text-white px-3 py-2 focus:ring-0 focus:outline-none cursor-pointer">
+                      <option class="bg-zinc-950 text-white" value="" data-i18n="booking.time_default">Seleccione horario</option>
+                      <option class="bg-zinc-950 text-white" value="09:00">09:00 hs</option>
+                      <option class="bg-zinc-950 text-white" value="10:00">10:00 hs</option>
+                      <option class="bg-zinc-950 text-white" value="11:00">11:00 hs</option>
+                      <option class="bg-zinc-950 text-white" value="12:00">12:00 hs</option>
+                      <option class="bg-zinc-950 text-white" value="14:00">14:00 hs</option>
+                      <option class="bg-zinc-950 text-white" value="15:00">15:00 hs</option>
+                      <option class="bg-zinc-950 text-white" value="16:00">16:00 hs</option>
+                      <option class="bg-zinc-950 text-white" value="17:00">17:00 hs</option>
+                      <option class="bg-zinc-950 text-white" value="18:00">18:00 hs</option>
+                      <option class="bg-zinc-950 text-white" value="19:00">19:00 hs</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Button CTA -->
+              <button type="submit" class="group w-full inline-flex items-center justify-between rounded-full bg-brand-accent hover:bg-brand-accentHover text-black text-sm font-bold uppercase tracking-wider px-6 py-4 transition-premium active:scale-[0.98]">
+                <span data-i18n="booking.btn_submit">Reservar ahora</span>
+                <div class="w-8 h-8 rounded-full bg-black/10 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300">
+                  <i class="ph-light ph-calendar-plus text-sm font-bold"></i>
+                </div>
+              </button>
+            </form>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Booking Confirmation Modal Overlay -->
+  <div id="booking-confirmation" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-500">
+    <div class="bg-white/5 border border-white/10 p-2 rounded-[2.5rem] w-[90%] max-w-lg">
+      <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2.5rem-0.5rem)] p-8 text-center">
+        <div class="w-16 h-16 rounded-full bg-brand-accent/20 border border-brand-accent/30 flex items-center justify-center mx-auto mb-6">
+          <i class="ph-light ph-check text-3xl text-brand-accent"></i>
+        </div>
+        <h3 data-i18n="confirmation.title" class="text-2xl font-bold tracking-tight text-white font-display mb-2">¡Reserva Registrada!</h3>
+        <p class="text-gray-400 text-xs md:text-sm mb-6 leading-relaxed">
+          <span data-i18n="confirmation.body_prefix">Hola </span><span id="conf-name" class="text-white font-medium"></span><span data-i18n="confirmation.body_mid">. Hemos agendado tu cita para </span><span id="conf-service" class="text-white font-medium"></span><span data-i18n="confirmation.body_date_prefix"> el </span><span id="conf-datetime" class="text-white font-medium"></span>.
+        </p>
+        
+        <div class="flex flex-col gap-3">
+          <!-- WhatsApp Redirection -->
+          <button id="send-whatsapp-booking" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white text-sm font-semibold py-3 transition-colors duration-300">
+            <i class="ph-light ph-whatsapp text-lg"></i>
+            <span data-i18n="confirmation.btn_whatsapp">Enviar Confirmación por WhatsApp</span>
+          </button>
+          
+          <button id="close-confirmation" data-i18n="confirmation.btn_close" class="w-full border border-white/10 hover:bg-white/5 text-white text-xs font-semibold py-3 rounded-full transition-colors duration-300 uppercase tracking-wider">
+            Cerrar Ventana
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact & Info Section -->
+  <section id="contacto" class="py-32 px-4 md:px-8 border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      
+      <!-- Info Left -->
+      <div class="lg:col-span-5 reveal-fade-up">
+        <h2 data-i18n="contact.title" class="text-3xl md:text-4xl font-extrabold tracking-tight text-white font-display mb-8">Ubicación y Horarios</h2>
+        
+        <div class="space-y-8">
+          <!-- Address -->
+          <div class="flex gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center">
+              <i class="ph-light ph-map-pin text-xl text-brand-accent"></i>
+            </div>
+            <div>
+              <h4 data-i18n="contact.address_title" class="text-md font-bold text-white font-display mb-1">Nuestra Dirección</h4>
+              <p data-i18n="contact.address_desc" class="text-xs text-gray-400 leading-relaxed">Av. del Libertador 1850, Palermo, CABA, Argentina</p>
+            </div>
+          </div>
+
+          <!-- Hours -->
+          <div class="flex gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center">
+              <i class="ph-light ph-clock text-xl text-brand-accent"></i>
+            </div>
+            <div>
+              <h4 data-i18n="contact.hours_title" class="text-md font-bold text-white font-display mb-1">Horarios de Atención</h4>
+              <p data-i18n="contact.hours_desc" class="text-xs text-gray-400 leading-relaxed">Lunes a Sábado: 10:00 - 21:00 hs<br>Domingos: Cerrado</p>
+            </div>
+          </div>
+
+          <!-- Socials Info -->
+          <div class="flex gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center">
+              <i class="ph-light ph-chats text-xl text-brand-accent"></i>
+            </div>
+            <div>
+              <h4 data-i18n="contact.socials_title" class="text-md font-bold text-white font-display mb-1">Redes Sociales</h4>
+              <div class="flex gap-3 mt-2">
+                <a href="https://instagram.com" target="_blank" class="w-8 h-8 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center hover:border-brand-accent/40 text-gray-400 hover:text-brand-accent transition-all duration-300">
+                  <i class="ph-light ph-instagram-logo"></i>
+                </a>
+                <a href="https://facebook.com" target="_blank" class="w-8 h-8 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center hover:border-brand-accent/40 text-gray-400 hover:text-brand-accent transition-all duration-300">
+                  <i class="ph-light ph-facebook-logo"></i>
+                </a>
+                <a href="https://wa.me/555399529077" target="_blank" class="w-8 h-8 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center hover:border-brand-accent/40 text-gray-400 hover:text-brand-accent transition-all duration-300">
+                  <i class="ph-light ph-whatsapp-logo"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Integrated Map Right (Double Bezel Layout) -->
+      <div class="lg:col-span-7 reveal-fade-up">
+        <div class="bg-white/5 border border-white/10 p-2 rounded-[2.5rem]">
+          <div class="bg-brand-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] rounded-[calc(2.5rem-0.5rem)] overflow-hidden h-[380px] relative z-10" id="map">
+            <!-- Map Container filled by Leaflet JS -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Premium Footer -->
+  <footer class="py-16 px-4 md:px-8 border-t border-white/5 bg-zinc-950/60 relative">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <div>
+        <a href="#" class="text-xl font-extrabold tracking-tight text-white font-display">
+          BARBERÍA<span class="text-brand-accent">FLOW</span>
+        </a>
+        <p data-i18n="footer.rights" class="text-xs text-gray-500 mt-2 font-light">© 2026 Barbería Flow. Todos los derechos reservados.</p>
+      </div>
+
+      <!-- Footer Quick Contact buttons -->
+      <div class="flex gap-4">
+        <a href="#reservas" class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white text-xs font-semibold px-5 py-2.5 transition-colors duration-300">
+          <i class="ph-light ph-calendar"></i> <span data-i18n="footer.btn_reserve">Reservar Cita</span>
+        </a>
+        <a href="https://wa.me/555399529077" target="_blank" class="inline-flex items-center gap-2 rounded-full bg-brand-accent hover:bg-brand-accentHover text-black text-xs font-bold px-5 py-2.5 transition-colors duration-300">
+          <i class="ph-bold ph-whatsapp"></i> <span data-i18n="footer.btn_chat">Chatear</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Action button -->
+  <a href="https://wa.me/555399529077" target="_blank" class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-[#25D366] hover:bg-[#20ba59] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300" aria-label="Contacto por WhatsApp">
+    <i class="ph-fill ph-whatsapp-logo text-3xl"></i>
+  </a>
+
+  <!-- Leaflet Map Script Integration -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    // Initialize Leaflet Map (Custom dark theme style styling approximation)
+    document.addEventListener('DOMContentLoaded', () => {
+      // Palermo, Buenos Aires coordinates
+      const coords = [-34.580, -358.420]; // Let's use clean Palermo coordinates -34.5828, -58.4082
+      const map = L.map('map', {
+        center: [-34.5828, -58.4082],
+        zoom: 15,
+        zoomControl: false
+      });
+
+      // Dark style tile layer (CartoDB Dark Matter)
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 20
+      }).addTo(map);
+
+      // Custom marker icon using brand accent color
+      const customIcon = L.divIcon({
+        className: 'custom-map-marker',
+        html: '<div class="w-8 h-8 rounded-full bg-[#c5a880] border-4 border-black flex items-center justify-center shadow-2xl animate-pulse"><i class="ph-fill ph-scissors text-[14px] text-black"></i></div>',
+        iconSize: [32, 32],
+        iconAnchor: [16, 16]
+      });
+
+      L.marker([-34.5828, -58.4082], { icon: customIcon }).addTo(map)
+        .bindPopup('<div class="text-black font-display font-bold">Barbería Flow</div><div class="text-xs text-gray-600">Av. del Libertador 1850, Palermo</div>')
+        .openPopup();
+    });
+  </script>
+
+  <!-- Translations Database -->
+  <script src="js/translations.js"></script>
+
+  <!-- Core App JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>
